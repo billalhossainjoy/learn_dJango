@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    create
+{% endblock %}
+
+{% block content %}
+    <h1>create new post</h1>
+    <form action="{% url 'posts:new' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form }}
+        <button>Submit</button>
+    </form>
+{% endblock %}

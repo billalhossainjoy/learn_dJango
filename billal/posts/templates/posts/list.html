@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    posts
+{% endblock %}
+
+{% block content %}
+    <div style="display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100vh">
+        {% for post in posts %}
+            {#            <div style="background: #3b3b3b" onclick="window.location.href=''">#}
+            <div style="background: #3b3b3b">
+                <img class="banner" src="{{ post.banner.url }}" alt="{{ post.title }}"/>
+                <h1>
+                    <a href="{% url 'posts:page' slug=post.slug %}">
+                        {{ post.title }}
+                    </a>
+                </h1>
+                <p>{{ post.body }}</p>
+                <p>{{ post.slug }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}
